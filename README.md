@@ -8,7 +8,7 @@
 
 ## 🧠 What is ContribAI?
 
-ContribAI is a production-grade agentic AI system built for developers who want to contribute to open source but don't know where to start. It takes any GitHub issue and runs it through a pipeline of 5 specialized AI agents — each with a single responsibility — to produce a complete contribution guide and PR draft.
+ContribAI is a multi-agent AI system built for developers who want to contribute to open source but don't know where to start. It takes any GitHub issue and runs it through a pipeline of 5 specialized AI agents — each with a single responsibility — to produce a complete contribution guide and PR draft.
 
 ---
 
@@ -88,6 +88,11 @@ contribai/
 │   ├── profile.html             # Profile page
 │   └── settings.html            # Settings page
 │
+├── tests/                       # pytest unit tests
+│   ├── test_session_store.py
+│   └── test_github_client.py
+│
+├── .env.example                 # Template for required environment variables
 ├── database.py                  # PostgreSQL operations
 ├── app.py                       # Flask app + routes
 ├── main.py                      # CLI runner
@@ -109,7 +114,7 @@ cd contribai
 pip install -r requirements.txt
 ```
 
-**3. Create `.env` file:**
+**3. Create a `.env` file** (start from the template with `cp .env.example .env`):
 ```env
 GITHUB_TOKEN=your_github_token
 GROQ_API_KEY=your_groq_api_key
@@ -125,6 +130,13 @@ python app.py
 ```
 
 **5. Open:** `http://127.0.0.1:8080`
+
+**6. Run the tests (optional):**
+```bash
+pip install pytest
+python -m pytest -q tests
+```
+The tests mock the GitHub API, so no tokens or network access are needed.
 
 ---
 
